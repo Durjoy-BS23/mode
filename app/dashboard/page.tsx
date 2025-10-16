@@ -1,17 +1,89 @@
+import { getIssues } from '@/lib/dal'
 import Link from 'next/link'
+import Button from '../components/ui/Button'
+import { PlusIcon } from 'lucide-react'
+import { formatRelativeTime } from '@/lib/utils'
+import { Priority, Status } from '@/lib/types'
+import { ISSUE_STATUS, ISSUE_PRIORITY } from '@/db/schema'
+import Badge from '../components/ui/Badge'
 
-export default function DashboardPage() {
+export default async function DashboardPage() {
+  const issues = await getIssues()
+
   return (
-    <div className="p-8">
-      <h1 className="text-2xl font-bold mb-4">Dashboard</h1>
-      <p className="mb-4">Welcome to your dashboard</p>
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-950 p-4 md:p-8">
+      <div className="flex items-center justify-between mb-8">
+        <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-50">
+          Issues
+        </h1>
+        <Link href="/issues/new">
+          <Button>
+            <span className="flex items-center">
+              <PlusIcon size={18} className="mr-2" />
+              New Issue
+            </span>
+          </Button>
+        </Link>
+      </div>
 
-      <Link
-        href="/"
-        className="px-4 py-2 bg-gray-500 text-white rounded hover:bg-gray-600 inline-block"
-      >
-        ← Back to Home
-      </Link>
+      {issues.length > 0 ? (
+        <div className="overflow-hidden rounded-lg border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 shadow-sm dark:shadow-lg">
+          {/* Header row */}
+          <div className="grid grid-cols-12 gap-4 px-6 py-3 text-sm font-medium text-gray-600 dark:text-gray-400 bg-gray-50 dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700">
+            <div className="col-span-5">Title</div>
+            <div className="col-span-2">Status</div>
+            <div className="col-span-2">Priority</div>
+            <div className="col-span-3">Created</div>
+          </div>
+
+          {/* Issue rows */}
+          <div className="divide-y divide-gray-200 dark:divide-gray-800">
+            {issues.map((issue) => (
+              <Link
+                key={issue.id}
+                href={`/issues/${issue.id}`}
+                className="block hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
+              >
+                <div className="grid grid-cols-12 gap-4 px-6 py-4 items-center">
+                  <div className="col-span-5 font-medium truncate text-gray-900 dark:text-gray-100">
+                    {issue.title}
+                  </div>
+                  <div className="col-span-2">
+                    <Badge status={issue.status as Status}>
+                      {ISSUE_STATUS[issue.status as Status].label}
+                    </Badge>
+                  </div>
+                  <div className="col-span-2">
+                    <Badge priority={issue.priority as Priority}>
+                      {ISSUE_PRIORITY[issue.priority as Priority].label}
+                    </Badge>
+                  </div>
+                  <div className="col-span-3 text-sm text-gray-600 dark:text-gray-400">
+                    {formatRelativeTime(new Date(issue.createdAt))}
+                  </div>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      ) : (
+        <div className="flex flex-col items-center justify-center py-12 text-center border border-gray-200 dark:border-gray-800 rounded-lg bg-white dark:bg-gray-900 shadow-sm dark:shadow-lg p-8">
+          <h3 className="text-lg font-medium mb-2 text-gray-900 dark:text-gray-50">
+            No issues found
+          </h3>
+          <p className="text-gray-600 dark:text-gray-400 mb-6">
+            Get started by creating your first issue.
+          </p>
+          <Link href="/issues/new">
+            <Button>
+              <span className="flex items-center">
+                <PlusIcon size={18} className="mr-2" />
+                Create Issue
+              </span>
+            </Button>
+          </Link>
+        </div>
+      )}
     </div>
   )
 }

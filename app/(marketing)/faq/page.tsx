@@ -3,8 +3,8 @@ import FAQItem from '@/app/components/FAQItem'
 
 export default function FAQPage() {
   return (
-    <div className="container mx-auto px-4 py-12 text-white">
-      <h2 className="text-2xl font-bold mb-8 text-center text-white">
+    <div className="container mx-auto px-4 py-12">
+      <h2 className="text-2xl font-bold mb-8 text-center text-gray-900 dark:text-white">
         Frequently Asked Questions
       </h2>
       <div className="space-y-6">

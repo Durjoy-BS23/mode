@@ -3,12 +3,12 @@ import PricingCard from '@/app/components/PricingCard'
 
 export default function PricingPage() {
   return (
-    <div className="container mx-auto px-4 py-12 text-white">
+    <div className="container mx-auto px-4 py-12">
       <div className="max-w-2xl mx-auto text-center mb-16">
-        <h1 className="text-4xl font-bold mb-4 text-white">
+        <h1 className="text-4xl font-bold mb-4 text-gray-900 dark:text-white">
           Simple, Transparent Pricing
         </h1>
-        <p className="text-xl text-gray-400 dark:text-gray-300">
+        <p className="text-xl text-gray-600 dark:text-gray-300">
           Choose the plan that&apos;s right for you and your team
         </p>
       </div>
@@ -72,16 +72,16 @@ export default function PricingPage() {
         />
       </div>
 
-      <div className="max-w-3xl mx-auto mt-16 text-center bg-gray-800 rounded-lg p-8">
-        <h2 className="text-2xl font-bold mb-4 text-white">
+      <div className="max-w-3xl mx-auto mt-16 text-center bg-gray-100 dark:bg-gray-800 rounded-lg p-8">
+        <h2 className="text-2xl font-bold mb-4 text-gray-900 dark:text-white">
           Need a custom solution?
         </h2>
-        <p className="text-lg text-gray-400 dark:text-gray-300 mb-8">
+        <p className="text-lg text-gray-600 dark:text-gray-300 mb-8">
           Contact our sales team to discuss your specific requirements.
         </p>
         <a
           href="mailto:sales@linearclone.com"
-          className="inline-flex h-10 items-center justify-center rounded-md bg-blue-600 px-8 py-2 text-sm font-medium text-white shadow transition-colors hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-blue-700"
+          className="inline-flex h-10 items-center justify-center rounded-md bg-blue-600 px-8 py-2 text-sm font-medium text-white shadow transition-colors hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600"
         >
           Contact Sales
         </a>

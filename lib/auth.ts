@@ -1,5 +1,5 @@
-// bcrypt is a popular library for hashing passwords
-import { compare, hash } from 'bcrypt'
+// bcryptjs is a popular library for hashing passwords (pure JS, works in Edge Runtime)
+import { compare, hash } from 'bcryptjs'
 // nanoid is a small library for generating unique IDs
 import { nanoid } from 'nanoid'
 // next/headers allows us to read cookies in a server component

@@ -34,35 +34,39 @@ export default function PricingCard({
     <div
       className={`rounded-lg p-6 ${
         highlighted
-          ? 'bg-blue-900 border-2 border-blue-700 shadow-md relative'
-          : 'bg-gray-800 border border-gray-700 shadow-sm'
+          ? 'bg-blue-50 dark:bg-blue-900 border-2 border-blue-200 dark:border-blue-700 shadow-md relative'
+          : 'bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 shadow-sm'
       }`}
     >
       {badge && (
-        <div className="absolute -top-3 -right-3 bg-blue-600 text-white text-xs font-bold px-3 py-1 rounded-full">
+        <div className="absolute -top-3 -right-3 bg-blue-600 dark:bg-blue-500 text-white text-xs font-bold px-3 py-1 rounded-full">
           {badge}
         </div>
       )}
-      <h3 className="text-xl font-bold mb-2 text-white">{title}</h3>
+      <h3 className="text-xl font-bold mb-2 text-gray-900 dark:text-white">
+        {title}
+      </h3>
       <div className="mb-4">
-        <span className="text-3xl font-bold text-white">{price}</span>
+        <span className="text-3xl font-bold text-gray-900 dark:text-white">
+          {price}
+        </span>
         {price !== 'Custom' && (
-          <span className="text-gray-400 dark:text-gray-300"> {period}</span>
+          <span className="text-gray-600 dark:text-gray-300"> {period}</span>
         )}
       </div>
-      <p className="text-gray-400 dark:text-gray-300 mb-6">{description}</p>
+      <p className="text-gray-600 dark:text-gray-300 mb-6">{description}</p>
       <ul className="space-y-3 mb-6">
         {features.map((feature, index) => (
           <li key={index} className="flex items-start">
             {feature.included ? (
-              <CheckCircle2 className="h-5 w-5 text-green-300 mr-2 flex-shrink-0" />
+              <CheckCircle2 className="h-5 w-5 text-green-600 dark:text-green-400 mr-2 flex-shrink-0" />
             ) : (
-              <XCircle className="h-5 w-5 text-gray-500 mr-2 flex-shrink-0" />
+              <XCircle className="h-5 w-5 text-gray-400 dark:text-gray-500 mr-2 flex-shrink-0" />
             )}
             <span
               className={
                 feature.included
-                  ? 'text-white'
+                  ? 'text-gray-900 dark:text-white'
                   : 'text-gray-500 dark:text-gray-600'
               }
             >
@@ -75,8 +79,8 @@ export default function PricingCard({
         href={buttonLink}
         className={`w-full inline-flex h-10 items-center justify-center rounded-md px-8 py-2 text-sm font-medium shadow transition-colors ${
           highlighted
-            ? 'bg-blue-600 text-white hover:bg-blue-700'
-            : 'bg-gray-800 border border-gray-700 hover:bg-gray-700 text-white'
+            ? 'bg-blue-600 text-white hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600'
+            : 'bg-gray-100 dark:bg-gray-800 border border-gray-300 dark:border-gray-700 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-900 dark:text-white'
         }`}
       >
         {buttonText}

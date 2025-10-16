@@ -97,6 +97,27 @@ export async function updateIssue(
       }
     }
 
+    // Verify ownership before updating
+    const existingIssue = await db.query.issues.findFirst({
+      where: eq(issues.id, id),
+    })
+
+    if (!existingIssue) {
+      return {
+        success: false,
+        message: 'Issue not found',
+        error: 'Not found',
+      }
+    }
+
+    if (existingIssue.userId !== user.id) {
+      return {
+        success: false,
+        message: 'Forbidden: You do not have permission to update this issue',
+        error: 'Forbidden',
+      }
+    }
+
     // Allow partial validation for updates
     const UpdateIssueSchema = IssueSchema.partial()
     const validationResult = UpdateIssueSchema.safeParse(data)
@@ -143,6 +164,27 @@ export async function deleteIssue(id: number) {
     const user = await getCurrentUser()
     if (!user) {
       throw new Error('Unauthorized')
+    }
+
+    // Verify ownership before deleting
+    const existingIssue = await db.query.issues.findFirst({
+      where: eq(issues.id, id),
+    })
+
+    if (!existingIssue) {
+      return {
+        success: false,
+        message: 'Issue not found',
+        error: 'Not found',
+      }
+    }
+
+    if (existingIssue.userId !== user.id) {
+      return {
+        success: false,
+        message: 'Forbidden: You do not have permission to delete this issue',
+        error: 'Forbidden',
+      }
     }
 
     // Delete issue

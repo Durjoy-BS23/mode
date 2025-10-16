@@ -1,27 +1,150 @@
+import { getIssue } from '@/lib/dal'
+import { formatRelativeTime } from '@/lib/utils'
+import { Priority, Status } from '@/lib/types'
 import Link from 'next/link'
+import { notFound } from 'next/navigation'
+import Badge from '@/app/components/ui/Badge'
+import Button from '@/app/components/ui/Button'
+import { ArrowLeftIcon, Edit2Icon } from 'lucide-react'
+import DeleteIssueButton from '../../components/DeleteIssueButton'
 
-export default async function IssueDetailPage({ params }: { params: Promise<{ id: string }> }) {
+export default async function IssuePage({
+  params,
+}: {
+  params: Promise<{ id: string }>
+}) {
   const { id } = await params
+  if(!id || isNaN(parseInt(id))) {
+    notFound()
+  }
+  const issue = await getIssue(parseInt(id))
+
+  if (!issue) {
+    notFound()
+  }
+
+  const { title, description, status, priority, createdAt, updatedAt, user } =
+    issue
+
+  const getStatusLabel = (status: string) => {
+    switch (status) {
+      case 'backlog':
+        return 'Backlog'
+      case 'todo':
+        return 'Todo'
+      case 'in_progress':
+        return 'In Progress'
+      case 'done':
+        return 'Done'
+      default:
+        return status
+    }
+  }
+
+  const getPriorityLabel = (priority: string) => {
+    switch (priority) {
+      case 'low':
+        return 'Low'
+      case 'medium':
+        return 'Medium'
+      case 'high':
+        return 'High'
+      default:
+        return priority
+    }
+  }
 
   return (
-    <div className="p-8">
-      <h1 className="text-2xl font-bold mb-4">Issue #{id}</h1>
-      <p className="mb-4">Viewing details for issue {id}</p>
-
-      <div className="flex gap-2">
+    <div className="max-w-4xl mx-auto p-4 md:p-8 bg-gray-50 dark:bg-gray-950 min-h-screen">
+      <div className="mb-8">
         <Link
-          href="/"
-          className="px-4 py-2 bg-gray-500 text-white rounded hover:bg-gray-600"
+          href="/dashboard"
+          className="inline-flex items-center text-sm text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100 mb-4 transition-colors"
         >
-          ← Back to Home
+          <ArrowLeftIcon size={16} className="mr-1" />
+          Back to Issues
         </Link>
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-50">
+            {title}
+          </h1>
+          <div className="flex items-center space-x-2">
+            <Link href={`/issues/${id}/edit`}>
+              <Button variant="outline" size="sm">
+                <span className="flex items-center">
+                  <Edit2Icon size={16} className="mr-1" />
+                  Edit
+                </span>
+              </Button>
+            </Link>
+            <DeleteIssueButton id={parseInt(id)} />
+          </div>
+        </div>
+      </div>
 
-        <Link
-          href={`/issues/${id}/edit`}
-          className="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600"
-        >
-          Edit Issue
-        </Link>
+      <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-lg shadow-sm dark:shadow-lg p-6 mb-8">
+        <div className="flex flex-wrap gap-3 mb-6">
+          <Badge status={status as Status}>{getStatusLabel(status)}</Badge>
+          <Badge priority={priority as Priority}>
+            {getPriorityLabel(priority)}
+          </Badge>
+          <div className="text-sm text-gray-600 dark:text-gray-400">
+            Created {formatRelativeTime(new Date(createdAt))}
+          </div>
+          {updatedAt !== createdAt && (
+            <div className="text-sm text-gray-600 dark:text-gray-400">
+              Updated {formatRelativeTime(new Date(updatedAt))}
+            </div>
+          )}
+        </div>
+
+        {description ? (
+          <div className="prose dark:prose-invert max-w-none">
+            <p className="whitespace-pre-line text-gray-800 dark:text-gray-200">
+              {description}
+            </p>
+          </div>
+        ) : (
+          <p className="text-gray-500 dark:text-gray-500 italic">
+            No description provided.
+          </p>
+        )}
+      </div>
+
+      <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-lg shadow-sm dark:shadow-lg p-6">
+        <h2 className="text-lg font-semibold mb-4 text-gray-900 dark:text-gray-50">
+          Details
+        </h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <p className="text-sm font-medium text-gray-600 dark:text-gray-400 mb-1">
+              Assigned to
+            </p>
+            <p className="text-gray-900 dark:text-gray-200">{user.email}</p>
+          </div>
+          <div>
+            <p className="text-sm font-medium text-gray-600 dark:text-gray-400 mb-1">
+              Status
+            </p>
+            <Badge status={status as Status}>{getStatusLabel(status)}</Badge>
+          </div>
+          <div>
+            <p className="text-sm font-medium text-gray-600 dark:text-gray-400 mb-1">
+              Priority
+            </p>
+            <Badge priority={priority as Priority}>
+              {getPriorityLabel(priority)}
+            </Badge>
+          </div>
+          <div>
+            <p className="text-sm font-medium text-gray-600 dark:text-gray-400 mb-1">
+              Created
+            </p>
+            <p className="text-gray-900 dark:text-gray-200">
+              {formatRelativeTime(new Date(createdAt))}
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   )
