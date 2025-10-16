@@ -46,7 +46,9 @@ export default function Footer() {
             <ul className="space-y-2">
               <li>
                 <Link
-                  href="/docs"
+                  href="https://github.com/Durjoy-BS23/mode"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="text-sm text-gray-600 dark:text-gray-400 hover:text-purple-600"
                 >
                   Documentation
@@ -54,7 +56,7 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href="https://github.com/yourusername/mode"
+                  href="https://github.com/Durjoy1971"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-sm text-gray-600 dark:text-gray-400 hover:text-purple-600"
